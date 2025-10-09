@@ -1,16 +1,24 @@
 import { NavigationContainer } from "@react-navigation/native";
 import { createStackNavigator } from "@react-navigation/stack"; 
 import ListScreen from "./screens/ListScreen";
-const navigator=createStackNavigator();
+import ListScreen1 from "./screens/ListScreen";
+import InfoScreen from "./screens/ListScreen";
+import ButtonScreen from "./screens/ButtonScreen";
+import QuizScreen from "./screens/ButtonScreen";
+import MenuScreen from "./screens/MenuScreen";
+
+
+
+const Stack = createStackNavigator();
 
 export default function App() {
   return (
     <NavigationContainer>
-        <Stack.Navigator>
-          <Stack.Screen
-            name="Personal Info"
-            component={ListScreen}
-          ></Stack.Screen>
+        <Stack.Navigator initialRouteName="Menu">
+          <Stack.Screen name="Main" component={MenuScreen}></Stack.Screen>
+          <Stack.Screen name="List" component={ListScreen}></Stack.Screen>
+          <Stack.Screen name="Button" component={ButtonScreen}></Stack.Screen>
+          <Stack.Screen name="Menu" component={MenuScreen}></Stack.Screen>
         </Stack.Navigator>
     </NavigationContainer>
   );
